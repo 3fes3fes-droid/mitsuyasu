@@ -1,4 +1,61 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>実家PC稼働状況｜光康サイト</title><link rel="stylesheet" href="monitor.css">
-<header><div><a href="/#sites" target="_top">サイト一覧</a><h1>実家PC稼働状況</h1><strong id="presence" role="status">接続確認中</strong></div><div class="stamp"><span id="updated"></span><button id="reload">更新</button></div></header>
-<main><p id="error" role="alert" hidden></p><section class="systems"><div id="resources"></div><div id="disks"></div></section><section><div id="filters" aria-label="状態で絞り込み"></div><div class="row tools"><strong id="results">監視対象</strong><input id="search" type="search" placeholder="処理名で検索" aria-label="処理名で検索"></div><div class="tablehead jobgrid"><span>処理／状態</span><span>累計</span><span>本日増</span><span>進捗</span><span>直近速度</span><span>最終処理</span></div><div id="jobs"></div></section>
-<section class="trends"><div class="row"><h2>収集推移</h2><select id="jobpick" aria-label="グラフの処理"></select><select id="span" aria-label="グラフの期間"><option value="hour">直近24時間</option><option value="day">日別・過去90日</option></select></div><div id="plots"></div><div id="historyinfo"></div></section></main><script src="monitor.js" defer></script></html>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>実家PC稼働状況｜光康サイト</title>
+    <link rel="stylesheet" href="monitor.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="/#sites" target="_top">サイト一覧</a>
+        <h1>実家PC稼働状況</h1>
+        <strong id="presence" role="status">接続確認中</strong>
+      </div>
+      <div class="stamp">
+        <span id="updated"></span><button id="reload">更新</button>
+      </div>
+    </header>
+    <main>
+      <p id="error" role="alert" hidden></p>
+      <section class="systems">
+        <div id="resources"></div>
+        <div id="disks"></div>
+        <div id="links"></div>
+      </section>
+      <section>
+        <div id="filters" aria-label="状態で絞り込み"></div>
+        <div class="row tools">
+          <strong id="results">監視対象</strong
+          ><input
+            id="search"
+            type="search"
+            placeholder="処理名で検索"
+            aria-label="処理名で検索"
+          />
+        </div>
+        <div class="tablehead jobgrid">
+          <span>処理／状態</span><span>累計</span><span>本日増</span
+          ><span>進捗</span><span>直近速度</span><span>最終処理</span>
+        </div>
+        <div id="jobs"></div>
+      </section>
+      <section class="trends">
+        <div class="row">
+          <h2>収集推移</h2>
+          <select id="jobpick" aria-label="グラフの処理"></select
+          ><select id="span" aria-label="グラフの期間">
+            <option value="hour">直近24時間</option>
+            <option value="day">日別・過去90日</option>
+          </select>
+        </div>
+        <div id="plots"></div>
+        <div id="historyinfo"></div>
+        <div id="discovered"></div>
+      </section>
+    </main>
+    <script src="monitor.js" defer></script>
+  </body>
+</html>

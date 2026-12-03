@@ -1,3 +1,325 @@
-:root{font:15px/1.45 system-ui,sans-serif;color:#142b3a;background:#edf2f4;font-variant-numeric:tabular-nums}*{box-sizing:border-box}body{margin:0}header,main{max-width:1320px;margin:auto}header{background:#102b3d;color:white;padding:10px 14px;display:flex;justify-content:space-between;gap:7px;align-items:center}header div,.row,.stamp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header a{color:#abdfec;font-size:.9rem}h1,h2,p{margin:0}h1{font-size:1.2rem}h2{font-size:1rem}#presence{background:#dcebed;color:#143a48;border-radius:3px;padding:2px 7px;font-size:.88rem}#presence.late,#error{background:#fff2d7;color:#6e3700}.stamp{font-size:.87rem}main{padding:6px;display:grid;gap:7px}section{background:white;border:1px solid #c5d2d8;border-radius:5px;overflow:hidden}.systems>div{display:flex;gap:5px 16px;align-items:baseline;flex-wrap:wrap;padding:5px 9px}.systems>div+div{border-top:1px solid #d9e1e5}.systems b{margin-left:4px}.tools,.trends>.row{padding:6px 9px;justify-content:space-between}.tools{background:#f6f8f9}.tools input{max-width:53%}button,input,select{font:inherit;color:inherit;border:1px solid #a2b2bc;background:white;border-radius:4px;padding:3px 8px}button{cursor:pointer}header button{color:#14394c}#filters{display:flex;gap:4px;padding:6px;flex-wrap:wrap}#filters button{font-size:.9rem}#filters [aria-pressed=true]{background:#20485e;color:white;border-color:#20485e}.jobgrid{display:grid;grid-template-columns:minmax(240px,2.8fr) minmax(75px,.85fr) minmax(60px,.62fr) minmax(100px,1.15fr) minmax(80px,.9fr) minmax(125px,1.2fr);align-items:center;gap:8px;padding:6px 9px}.tablehead{background:#e8eef1;color:#405767;font-size:.87rem}details{border-top:1px solid #d2dade}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:#f0f7fa}summary>span:first-child{display:flex;align-items:center;gap:6px;flex-wrap:wrap}summary b:before{content:"▸";color:#607989;margin-right:4px}details[open] summary b:before{content:"▾"}.pill{padding:1px 5px;border:1px solid #b4c3cb;border-radius:3px;font-size:.82rem;white-space:nowrap}.正常稼働中,.完了{background:#e1f2f7;color:#07516a}.エラー発生,.処理停滞{background:#fff0d9;color:#753500;border-color:#cb8d39}.ctl{font-size:.86rem}.prog{display:flex;align-items:center;gap:5px}progress{width:50px;height:8px;accent-color:#237798}.detail{padding:7px 12px;background:#f3f7f8}.detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 10px;margin:5px 0}.detail dt{font-size:.83rem;color:#4c6674}.detail dd{margin:0;overflow-wrap:anywhere}.note{font-size:.91rem}.trends>.row{justify-content:flex-start}#plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px}figure{margin:0;padding:6px;border:1px solid #d4dfe5;border-radius:4px}figcaption,#historyinfo{color:#45606c;font-size:.88rem}canvas{width:100%;height:135px;display:block}#historyinfo{padding:0 10px 6px}#error{padding:5px 8px}small{font-size:.86rem}button:focus-visible,summary:focus-visible{outline:2px solid #087b99}
-@media(max-width:780px){.jobgrid{grid-template-columns:minmax(150px,1.7fr) minmax(65px,.7fr) minmax(60px,.6fr) minmax(75px,.8fr)}.jobgrid>span:nth-child(n+5){display:none}header{align-items:flex-start;flex-wrap:wrap}.stamp{gap:6px}.jobgrid{font-size:.94rem}.detail dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:490px){main{padding:3px}.jobgrid{grid-template-columns:minmax(0,1.65fr) minmax(52px,.75fr) minmax(43px,.45fr) minmax(52px,.65fr);gap:4px;padding:5px}.jobgrid>span:first-child{align-items:flex-start;flex-direction:column;gap:2px}.prog{flex-wrap:wrap;gap:1px}#plots{grid-template-columns:1fr}header{padding:7px}h1{font-size:1.08rem}.tools,.trends>.row{gap:4px}select{max-width:57%}}
+:root {
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+  color: #142b3a;
+  background: #edf2f4;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header,
+main {
+  max-width: 1320px;
+  margin: auto;
+}
+header {
+  background: #102b3d;
+  color: white;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  align-items: center;
+}
+header div,
+.row,
+.stamp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header a {
+  color: #abdfec;
+  font-size: 0.9rem;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 1.2rem;
+}
+h2 {
+  font-size: 1rem;
+}
+#presence {
+  background: #dcebed;
+  color: #143a48;
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-size: 0.88rem;
+}
+#presence.late,
+#error {
+  background: #fff2d7;
+  color: #6e3700;
+}
+.stamp {
+  font-size: 0.87rem;
+}
+main {
+  padding: 6px;
+  display: grid;
+  gap: 7px;
+}
+section {
+  background: white;
+  border: 1px solid #c5d2d8;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.systems > div {
+  display: flex;
+  gap: 5px 16px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 5px 9px;
+}
+.systems > div + div {
+  border-top: 1px solid #d9e1e5;
+}
+.systems b {
+  margin-left: 4px;
+}
+.tools,
+.trends > .row {
+  padding: 6px 9px;
+  justify-content: space-between;
+}
+.tools {
+  background: #f6f8f9;
+}
+.tools input {
+  max-width: 53%;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #a2b2bc;
+  background: white;
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+button {
+  cursor: pointer;
+}
+header button {
+  color: #14394c;
+}
+#filters {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  flex-wrap: wrap;
+}
+#filters button {
+  font-size: 0.9rem;
+}
+#filters [aria-pressed="true"] {
+  background: #20485e;
+  color: white;
+  border-color: #20485e;
+}
+.jobgrid {
+  display: grid;
+  grid-template-columns: minmax(240px, 2.8fr) minmax(75px, 0.85fr) minmax(
+      60px,
+      0.62fr
+    ) minmax(100px, 1.15fr) minmax(80px, 0.9fr) minmax(125px, 1.2fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+}
+.tablehead {
+  background: #e8eef1;
+  color: #405767;
+  font-size: 0.87rem;
+}
+details {
+  border-top: 1px solid #d2dade;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover {
+  background: #f0f7fa;
+}
+summary > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+summary b:before {
+  content: "▸";
+  color: #607989;
+  margin-right: 4px;
+}
+details[open] summary b:before {
+  content: "▾";
+}
+.pill {
+  padding: 1px 5px;
+  border: 1px solid #b4c3cb;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.正常稼働中,
+.完了 {
+  background: #e1f2f7;
+  color: #07516a;
+}
+.エラー発生,
+.処理停滞 {
+  background: #fff0d9;
+  color: #753500;
+  border-color: #cb8d39;
+}
+.ctl {
+  font-size: 0.86rem;
+}
+.prog {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+progress {
+  width: 50px;
+  height: 8px;
+  accent-color: #237798;
+}
+.detail {
+  padding: 7px 12px;
+  background: #f3f7f8;
+}
+.detail dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 4px 10px;
+  margin: 5px 0;
+}
+.detail dt {
+  font-size: 0.83rem;
+  color: #4c6674;
+}
+.detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.note {
+  font-size: 0.91rem;
+}
+.trends > .row {
+  justify-content: flex-start;
+}
+#plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px;
+}
+figure {
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #d4dfe5;
+  border-radius: 4px;
+}
+figcaption,
+#historyinfo {
+  color: #45606c;
+  font-size: 0.88rem;
+}
+canvas {
+  width: 100%;
+  height: 135px;
+  display: block;
+}
+#historyinfo {
+  padding: 0 10px 6px;
+}
+#error {
+  padding: 5px 8px;
+}
+small {
+  font-size: 0.86rem;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #087b99;
+}
+@media (max-width: 780px) {
+  .jobgrid {
+    grid-template-columns: minmax(150px, 1.7fr) minmax(65px, 0.7fr) minmax(
+        60px,
+        0.6fr
+      ) minmax(75px, 0.8fr);
+  }
+  .jobgrid > span:nth-child(n + 5) {
+    display: none;
+  }
+  header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .stamp {
+    gap: 6px;
+  }
+  .jobgrid {
+    font-size: 0.94rem;
+  }
+  .detail dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 490px) {
+  main {
+    padding: 3px;
+  }
+  .jobgrid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(52px, 0.75fr) minmax(
+        43px,
+        0.45fr
+      ) minmax(52px, 0.65fr);
+    gap: 4px;
+    padding: 5px;
+  }
+  .jobgrid > span:first-child {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .prog {
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+  #plots {
+    grid-template-columns: 1fr;
+  }
+  header {
+    padding: 7px;
+  }
+  h1 {
+    font-size: 1.08rem;
+  }
+  .tools,
+  .trends > .row {
+    gap: 4px;
+  }
+  select {
+    max-width: 57%;
+  }
+}
