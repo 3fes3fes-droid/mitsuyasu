@@ -43,3 +43,34 @@ if(!Object.keys(tally).length) throw Error('No upstream available')
 await save('status',status)
 await save('extra',extra)
 console.log('Totals',Object.keys(status).length,Object.keys(extra).length)
+
+// Older JPG cameras use per-camera timestamps with variable seconds. Keep the
+// provider's actual filenames. The browser loads every image from its source.
+const catalog=JSON.parse(await readFile(process.argv[3]||new URL('../data/cams.json',import.meta.url),'utf8'))
+const previous=await read('photos')
+const jpg=catalog.pictures.filter(c=>/^\d{9}$/.test(c[2]))
+const history={},pending=[]
+for(const [, ,id,path] of jpg){
+ if(previous[id])history[id]=previous[id]
+ if(!previous[id]||previous[id].checked<Date.now()-9*60000)pending.push({id,path})
+}
+let updated=0,backoff=false
+async function collectHistory(){
+ while(pending.length&&!backoff){
+  const {id,path}=pending.shift()
+  try{
+   const {frames}=await fetchData('photo',path+id,get)
+   const known=frames.filter(([time,src])=>Number.isFinite(time)&&/\/640\/\d{14}\.jpg$/.test(src)).slice(0,10).map(([time,src])=>[time,src.split('/').pop().slice(0,-4)])
+   if(!known.length)throw Error('no valid JPG')
+   history[id]={checked:Date.now(),frames:known}
+   updated++
+  }catch(e){
+   if(/HTTP (403|429)/.test(e.message))backoff=true
+   console.log('Skipped camera',id,e.message.slice(0,40))
+  }
+  await pause(660)
+ }
+}
+await Promise.all([collectHistory(),collectHistory()])
+console.log('Camera history',updated,'refreshed,',Object.keys(history).length,'available of',jpg.length)
+await save('photos',Object.fromEntries(Object.keys(history).sort().map(id=>[id,history[id]])))
