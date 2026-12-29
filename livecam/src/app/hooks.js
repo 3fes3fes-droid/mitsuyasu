@@ -1,7 +1,6 @@
 import {useState,useEffect} from 'react'
-import {weather,clouds,day,aList,parks} from '../lib/feed.mjs'
+import {weather,clouds,day} from '../lib/feed.mjs'
 
-const apiRoot='https://livecam-feed-gh.mitsuyasuuu.chatgpt.site/api/feed'
 const dataRoot='https://raw.githubusercontent.com/3fes3fes-droid/mitsuyasu/livecam-data/'
 const getJSON=async (u,timeout=14500)=>{
  const response=await fetch(u,{signal:AbortSignal.timeout(timeout),credentials:'omit'})
@@ -17,8 +16,8 @@ function cached(key,seconds,fn,force){
  if(cache.size>450)cache.delete(cache.keys().next().value)
  return promise
 }
-const files=(name,force)=>cached('file:'+name,name==='extra'?600:110,()=>getJSON(dataRoot+name+'.json?at='+Math.floor(Date.now()/(force?30000:120000))),force)
-export const api=(kind,key='',seconds=75,force=false)=>cached(kind+':'+key,seconds,()=>getJSON(apiRoot+'?kind='+kind+'&key='+encodeURIComponent(key)),force)
+const files=(name,force)=>cached('file:'+name,name==='extra'?600:name==='photos'?240:110,()=>getJSON(dataRoot+name+'.json?at='+Math.floor(Date.now()/(force?30000:120000))),force)
+export const photoList=force=>files('photos',force)
 const direct=async url=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(8500),credentials:'omit'})
  if(!r.ok)throw Error('upstream')
@@ -40,7 +39,7 @@ export function useSources(tick,refresh,place,tab){
  const [base,baseSet]=useState(null),[data,set]=useState({}),[failed,fail]=useState(false),[daily,ev]=useState({}),[live,liveSet]=useState({})
  useEffect(()=>{
   let off=false
-  Promise.all(['cams','ev','st','status'].map(k=>getJSON('./data/'+k+'.json?v=2'))).then(([cam,events,stations,status])=>{
+  Promise.all(['cams','ev','st','status'].map(k=>getJSON('./data/'+k+'.json?v=3'))).then(([cam,events,stations,status])=>{
    if(off)return
    baseSet({...cam,events,stations})
    const init={}
@@ -65,59 +64,30 @@ export function useSources(tick,refresh,place,tab){
   files('status',force).then(s=>{
    for(const [k,v] of Object.entries(s))accept(k,v,!v.checked||Date.now()-v.checked>1800000)
   }).catch(()=>{})
-  const go=async(kind,id='',ttl=120)=>{
-   try{
-    let result
-    if(kind==='weather'||kind==='sky'){
-     result=await cached('browser:'+kind,ttl,()=> (kind==='weather'?weather:clouds)(direct),force).catch(()=>api(kind,id,ttl,force))
-    }else result=await api(kind,id,ttl,force)
-    accept(kind+id,result)
-   }catch{}
+  // Both providers allow public browser reads. The GitHub snapshots
+  // above are also available on networks where the direct request fails.
+  for(const [kind,load,ttl] of [['weather',weather,240],['sky',clouds,900]]){
+   cached('browser:'+kind,ttl,()=>load(direct),force).then(v=>accept(kind,v)).catch(()=>{})
   }
-  go('sky','',900);go('weather','',240);go('people','',270)
-  const timers=[]
-  for(const [n,a] of aList.entries())timers.push(setTimeout(()=>go('rail',a,115),n*430))
-  for(const [n,id] of Object.keys(parks).entries())timers.push(setTimeout(()=>go('wait',id,295),950+n*530))
-  return()=>{off=true;timers.forEach(clearTimeout)}
+  return()=>{off=true}
  },[ready,tick,refresh])
  const today=tick?day(tick*120000):''
  useEffect(()=>{
   if(!ready||!today||document.hidden)return
   let off=false
   const force=!!refresh&&Date.now()-refresh<2400
-  const load=async()=>{
-   const items=await files('extra',force).catch(()=>({}))
+  files('extra',force).then(items=>{
    if(off)return
    const events={},videos={}
    for(let i=0;i<=47;i++){
-    const s=items['events'+i]||saved('events'+i)
+    const s=items['events'+i]
     if(s?.date===today)events[i]=s
     const v=items['video'+i]
     if(v?.rows?.length&&Date.now()-v.time<86400000)videos[i]=v.rows
    }
    ev(events);liveSet(videos)
-   const ids=place?[place]:Array.from({length:48},(_,i)=>i)
-   const active=place?[place]:[13,1,27,40,20,22,47]
-   for(const i of active){
-    if(off||document.hidden)return
-    if(!force&&items['video'+i]?.time>Date.now()-1800000)continue
-    try{
-     const v=await api('video',i,1800,force)
-     if(!off&&v.rows?.length)liveSet(s=>({...s,[i]:v.rows}))
-    }catch{}
-   }
-   for(const i of ids){
-    if(off||document.hidden)return
-    if(events[i]&&(!force||i!==place))continue
-    try{
-     const s=await api('events',i,1200,force)
-     if(!off&&s.date===today){ev(v=>({...v,[i]:s}));keep('events'+i,s)}
-    }catch{}
-    if(!place)await new Promise(r=>setTimeout(r,1400))
-   }
-  }
-  load()
+  }).catch(()=>{})
   return()=>{off=true}
- },[ready,today,place,refresh,Math.floor(tick/15)])
+ },[ready,today,refresh,Math.floor(tick/5)])
  return {base,data,failed,daily,live}
 }

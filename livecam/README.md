@@ -1,30 +1,25 @@
 # ライブカメラ
 
-[公開ページ](https://3fes3fes-droid.github.io/mitsuyasu/livecam/) ・ [世界](https://3fes3fes-droid.github.io/mitsuyasu/livecam/#world) ・ [更新状況](https://github.com/3fes3fes-droid/mitsuyasu/actions/workflows/livecam-refresh.yml)
+[日本](https://3fes3fes-droid.github.io/mitsuyasu/livecam/) ・ [世界](https://3fes3fes-droid.github.io/mitsuyasu/livecam/#world) ・ [更新履歴](https://github.com/3fes3fes-droid/mitsuyasu/actions/workflows/livecam-refresh.yml)
+
+画面と配信一覧を GitHub Pages で公開し、GitHub Actions で公開データを定期的に収集する。映像・写真はブラウザが各配信元から直接表示する。利用者の端末へのインストールやログインは不要。
 
 ## 配置と更新
 
-- main の livecam フォルダを GitHub Pages で公開。静的な画面、国内のカメラと観測所、イベント、保存写真、世界の動画一覧はこのフォルダに収録。
-- GitHub Actions の Livecam public feeds が10分間隔のスケジュールで公開情報を取得。実行時刻は混雑によって前後する。livecam-data ブランチに status.json と extra.json を保存する。配信一覧は約1時間ごと、イベントは日本の日付が切り替わった後と約6時間ごとに取得する。
-- 画面を開いている間、気象観測はブラウザからも取得する。撮影時刻、定点写真の履歴、鉄道運行などは別の Cloudflare Worker「ライブカメラ更新API（GitHub用）」が補う。このAPIは残す。接続先は src/app/hooks.js の apiRoot に記載。
-- データが取れないときは前回の取得時刻や保存表示を確認する。車内混雑の保存データは取得日時付き。最新の投稿は混雑タブの NAVITIME リンクで確認できる。
-- 配信元の設定によって埋め込み再生できないときは YouTube へのリンクを表示。お気に入りやレイアウトは端末のブラウザに保存する。
+- main の livecam フォルダに画面・編集元・初期データを収録。映像の埋め込みが制限されている場合は YouTube へのリンクを表示する。お気に入りやレイアウトは端末のブラウザに保存する。
+- Livecam public feeds は10分ごとの実行を予約し、livecam-data ブランチの status.json、extra.json、photos.json を更新する。実行時刻は GitHub の混雑で遅れることがある。手動で更新する場合は上の更新履歴から Run workflow を実行する。
+- status.json は鉄道、店舗、施設の待ち時間、気象情報を収録。気象観測はブラウザでも取得する。車内混雑は取得日時付きの保存分と NAVITIME のリンクを表示する。
+- extra.json は全国の配信と催しを収録。配信は約1時間ごと、催しは日付が変わったときと約6時間ごとに取得する。
+- 定点写真の最新画像は約2分ごとに配信元へ確認。拡大時の履歴再生は WebP では実際に読み込めた撮影分、JPG では photos.json に記録した配信元の撮影日時とファイル名を使う。撮影時刻を確認できない画像には取得先のみを表示する。
+- data/cams.json の retiredPictures に配信終了を確認した地点を保存。復旧した場合は status と実際の画像を確認し pictures へ戻す。
 
-## 変更方法
+## ビルド
 
-Node.js 22 以上で、このディレクトリから実行。
+Node.js 22 以上で livecam ディレクトリから実行。
 
 ```sh
 npm install
 npm run build
 ```
 
-画面の編集元は src/app と src/index.jsx。生成された bundle.js と bundle.css もコミットし、index.html の読み込みバージョンを変更する。カメラ一覧は data/cams.json と src/lib/world.json。取り込み処理は src/lib/feed.mjs と src/update.mjs。更新を手動実行するには上記リンクから Run workflow を使う。
-
-API のソースは src/worker.mjs。カメラの変更や API 修正時は次のコマンドで配信用の ES モジュールを作り、同じ Worker に再配置する。
-
-```sh
-node src/build-worker.mjs worker.js
-```
-
-配信先を変更する場合は、API 側の許可オリジン、画面側の apiRoot と dataRoot を合わせて変更する。
+編集元は src/app と src/index.jsx。生成した bundle.js、bundle.css と index.html のバージョン番号も一緒に更新する。カメラの編集元は data/cams.json と src/lib/world.json。収集処理は src/lib/feed.mjs と src/update.mjs。GitHub の所有者、リポジトリ名やデータブランチが変わる場合は src/app/hooks.js の dataRoot も更新する。

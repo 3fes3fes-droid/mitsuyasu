@@ -2,7 +2,8 @@ import {useState,useMemo,useEffect,useRef,useCallback} from "react"
 import {locationName,clockFor,inArea,worldText} from '../lib/world.mjs'
 import {prefs} from '../lib/feed.mjs'
 import {stamp,old} from '../lib/schedule.mjs'
-import {api,useOptions} from './hooks'
+import {useOptions} from './hooks'
+import {framesFor,currentFrame} from './photos'
 import {useCinema,CinemaBar,ExpandButton} from './Cinema'
 import {Player,YouTubeLink} from './Player'
 import {Heart,Users,PawPrint,Pause,Play,Shuffle,ChevronLeft,ChevronRight,Video,Camera,Search,Maximize2,X,MonitorPlay,ExternalLink,Rows3,Grid2X2,Grid3X3,RectangleHorizontal,Minimize2,RotateCw} from 'lucide-react'
@@ -44,41 +45,41 @@ function Snapshot({c,now,base,refresh,big,compact,onOpen}){
   if(host.current)observer.observe(host.current)
   return()=>observer.disconnect()
  },[compact])
- const [info,assign]=useState(null),[err,setErr]=useState(false),[phase,change]=useState(0),[f,setF]=useState(0),[clip,run]=useState(false)
- const [,title,id,key]=c,still=base.sky[id],back=local(base,id),tick=Math.floor(now/120000)
+ const [frames,assign]=useState([]),[phase,change]=useState(0),[f,setF]=useState(0),[clip,run]=useState(false)
+ const [,title,id]=c,still=base.sky[id],back=local(base,id),tick=Math.floor(now/120000)
+ const [watch,setWatch]=useState([])
  useEffect(()=>{
   if(!inRange||document.hidden)return
-  let stop=false
-  async function load(){
-   try{
-    const v=await api('photo',key+id,65,Date.now()-refresh<2500)
-    if(!stop){assign(v);change(0);setErr(false)}
-   }catch{if(!stop){setErr(true);assign(null);change(0)}}
-  }
-  const timer=setTimeout(load,compact?100+(id.charCodeAt(id.length-1)%12)*130:10)
-  return()=>{stop=true;clearTimeout(timer)}
- },[id,tick,refresh,key,compact,inRange])
+  const ctl=new AbortController()
+  change(0)
+  const timer=setTimeout(()=>{
+   framesFor(id,big,Date.now()-refresh<2500,ctl.signal,items=>{
+    if(!ctl.signal.aborted){assign(items);change(0)}
+   }).catch(()=>{})
+  },compact?250:20)
+  return()=>{ctl.abort();clearTimeout(timer)}
+ },[id,tick,refresh,big,compact,inRange])
  useEffect(()=>{
-   if(!clip)return
-   const h=setInterval(()=>{setF(i=>i===0?(info?.frames?.length||1)-1:i-1);change(0)},750)
-   return()=>clearInterval(h)
- },[clip,info])
- const photo=info?.frames?.[f]
- const attempt=err&&id.length===12?[0,1].map(n=>{
-  const clock=new Date((tick*2-2-n)*60000+32400000).toISOString().slice(0,16).replace(/[^0-9]/g,'')+'00'
-  return 'https://gvs.weathernews.jp/livecam/'+id+'/640/'+clock+'.webp'
- }):[]
- const src=[photo?.[1]||info?.src,...attempt,latest(id,tick+'-'+refresh),back].filter(Boolean)
- const showing=src[phase]||null,archived=!!showing&&showing===back
- const time=archived?still[0]:attempt.includes(showing)?(tick*2-2-attempt.indexOf(showing))*60000:showing?.includes('/latest.')?null:(photo?.[0]||info?.time)
- const desc=!showing?err||info?'取得できません':'接続中':archived?'保存 '+stamp(time,now):time?(old(time,now,15)?'最終 ':'撮影 ')+stamp(time,now):err?'時刻不明':'時刻確認中'
- const warn=archived||old(time,now,15)
+  if(!clip)return
+  const h=setInterval(()=>{setF(i=>(i+1)%watch.length);change(0)},750)
+  return()=>clearInterval(h)
+ },[clip,watch])
+ const photo=clip?watch[f]:currentFrame(frames[0],now)
+ const src=[photo?.[1],latest(id,tick+'-'+refresh),back].filter(Boolean)
+ const showing=src[phase],archived=!!back&&showing===back
+ const time=archived?still[0]:showing===photo?.[1]?photo?.[0]:null
+ const desc=!showing?'取得できません':archived?'保存 '+stamp(time,now):time?(old(time,now,15)?'最終 ':'撮影 ')+stamp(time,now):'配信元の最新画像'
+ const warn=archived||!!time&&old(time,now,15)
+ const toggle=()=>{
+  if(!clip)setWatch([...frames].reverse())
+  run(!clip);change(0);setF(0)
+ }
  return <>
  <button ref={host} className="hit" aria-label={title+(big?'の定点写真':'を拡大')} onClick={onOpen} disabled={big}>
-  {!inRange?null:showing?<img key={showing} src={showing} alt={title} onError={()=>change(n=>n+1)} referrerPolicy="no-referrer"/>:<span className="noimg"><Camera/>{err?'配信元で確認':info?'画像を取得できません':'読み込み中'}</span>}
+  {!inRange?null:showing?<img key={showing} src={showing} alt={title} onError={()=>change(n=>n+1)} referrerPolicy="no-referrer"/>:<span className="noimg"><Camera/>配信元で確認</span>}
  </button>
  <span className={'stamp'+(warn?' warn':'')}>{desc}</span>
- {big&&info?.frames?.length>1&&<button className={'btn clip '+(clip?'on':'')} onClick={()=>{run(!clip);change(0);setF(clip?0:info.frames.length-1)}}>{clip?<Pause/>:<Play/>}{clip?'最新に戻る':'直近の変化'}</button>}
+ {big&&(clip||frames.length>1)&&<button className={'btn clip '+(clip?'on':'')} onClick={toggle}>{clip?<Pause/>:<Play/>}{clip?'最新に戻る':'直近の変化'}</button>}
  </>
 }
 function CameraView({c,now,base,play=false,big=false,saved,toggle,onOpen,refresh,compact=false,restricted,markDirect,expand,localArea}){
