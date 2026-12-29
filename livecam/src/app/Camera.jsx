@@ -87,7 +87,7 @@ function CameraView({c,now,base,play=false,big=false,saved,toggle,onOpen,refresh
  const note=embedded?texts[status]:restricted?'YouTube':''
  const poster=<><Poster key={id} c={c} base={base} big={big} tick={Math.floor(now/120000)}/><span className="posterShade"/>
   <span className="playdot"><Play fill="currentColor"/>{big&&(external?'YouTubeで見る':'再生')}</span></>
- return <article className={'cam '+(big?'big ':'')+(compact?'compact ':'')+(embedded?'playing':'')}>
+ return <article aria-label={note?title+'　'+note:title} className={'cam '+(big?'big ':'')+(compact?'compact ':'')+(embedded?'playing':'')}>
   <div className="visual">
    {embedded?<Player id={id} title={title} report={setStatus} markDirect={markDirect}/>:
     yt?external?<a className="hit" href={link(c)} target="_blank" rel="noopener" aria-label={title+'をYouTubeで見る'}>{poster}</a>:
@@ -142,7 +142,7 @@ export function Wall({now,base,live,p,refresh,mode,setMode,favs,setFavs,region,p
  const cinema=useCinema(),{full}=cinema
  const single=count===1,catalog=count===0,current=solo!==null
  const [learned,remember]=useState([])
- const markDirect=useCallback(id=>remember(prior=>prior.includes(id)||prior.length>=(base.world?base.videos.length:9)?prior:[...prior,id]),[base])
+ const markDirect=useCallback(id=>remember(prior=>prior.includes(id)?prior:[...prior,id]),[])
  const initial=useMemo(()=>new Set(base.linkOnly||[]),[base])
  const restricted=useMemo(()=>new Set([...initial,...learned]),[initial,learned])
  const list=useMemo(()=>{
@@ -179,7 +179,7 @@ export function Wall({now,base,live,p,refresh,mode,setMode,favs,setFavs,region,p
  useEffect(clear,[p,mode,reset])
  useEffect(()=>{if(!total)stop();if(!canTour)cycle(false)},[total,canTour])
  useEffect(()=>{
-  if(!base.world||!auto||!one||!canTour||pop||!restricted.has(active?.[2]))return
+  if(!auto||!one||!canTour||pop||!restricted.has(active?.[2]))return
   const t=setTimeout(()=>step.current?.(1,true),400)
   return()=>clearTimeout(t)
  },[base.world,auto,one,canTour,pop,active,restricted])
@@ -276,7 +276,7 @@ export function Wall({now,base,live,p,refresh,mode,setMode,favs,setFavs,region,p
  },[current,full])
  const card=(c,i,big=false)=>{
   const id=c[2],saved=favs.includes(id)
-  return <CameraView key={big?'primary':catalog?id:'slot'+(i%per)} c={c} now={now} base={base} restricted={restricted.has(id)} markDirect={markDirect}
+  return <CameraView key={big?'primary':catalog||multi?id:'slot'+(i%per)} c={c} now={now} base={base} restricted={restricted.has(id)} markDirect={markDirect}
     play={big?(current||playing):(multi&&!current&&!catalog)}
     big={big} refresh={refresh} compact={catalog} saved={saved} expand={big?expand:null} localArea={!base.world&&!!p}
     toggle={()=>setFavs(saved?favs.filter(n=>n!==id):[id,...favs])} onOpen={()=>open(i)}/>

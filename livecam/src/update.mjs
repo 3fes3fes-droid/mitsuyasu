@@ -35,7 +35,7 @@ async function series(dest,kind,ids,delay){
 const seq=Array.from({length:47},(_,i)=>i+1)
 await Promise.all([
  series(status,'rail',aList,450),series(status,'wait',Object.keys(parks),450),
- ...['sky','weather','people','traincrowd'].map(k=>collect(status,k)),
+ ...['sky','weather','people'].map(k=>collect(status,k)),
  series(extra,'events',[0,...seq],1050),series(extra,'video',seq,1000)
 ])
 console.log('Updated',tally)

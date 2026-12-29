@@ -151,12 +151,12 @@ export function Details({now,tab,p,base,data,rows,events,go,daily}){
   const list=(train?.rows||[]).filter(r=>match(r[1],r[2],r[3],r[4]))
   const active=Object.entries(parks).filter(([k,a])=>!p||a[1]===p)
   return <section className="detail">
-   <div className="detailtop"><h2>人の混雑</h2>{n===0?<Outside cls="out" href={crowdLink}>PULSE <ExternalLink/></Outside>:n===1?<Outside cls="out" href={trainReport}>NAVITIME <ExternalLink/></Outside>:<Outside cls="out" href={parkSrc}>Powered by Queue-Times.com</Outside>}</div>
+   <div className="detailtop"><h2>人の混雑</h2>{n===0?<Outside cls="out" href={crowdLink}>PULSE <ExternalLink/></Outside>:n===1?<Outside cls="out" href={trainReport}>NAVITIMEで最新の投稿を見る <ExternalLink/></Outside>:<Outside cls="out" href={parkSrc}>Powered by Queue-Times.com</Outside>}</div>
    <div className="tools"><Choices n={n} choose={i=>{choose(i);setQ('')}} labels={['店舗の人数','電車の混み具合','施設の待ち時間']}/>{find(n===0?'店舗名・地名':n===1?'駅名・路線名':'アトラクション名')}</div>
    {n===0&&<><p className="help"><TimeInfo data={data.people} now={now} ttl={60}/>　店舗別の公開人数</p>
     <div className="lists">{stores.map(r=><CrowdRow key={r[1]} r={r} now={now}/>)}</div>
     {!stores.length&&<Empty>{q||p?'条件に合う店舗はありません。':data.people?.total?'現在、人数の公開なし（'+data.people.total+'店舗を確認）':'人数の公開情報を確認できません。'}</Empty>}</>}
-   {n===1&&<>{train&&<p className="help"><TimeInfo data={train} now={now}/>　全国の車内混雑投稿</p>}
+   {n===1&&<>{train&&<p className="help"><strong>{train.backup||old(train.time,now,20)?'保存分':'全国の車内混雑投稿'}</strong>　{md(train.time)} {hm(train.time)} 取得（日本時間）</p>}
     <div className="lists">{list.map(([t,line,st,dir,s,l],i)=><div className="line" key={i}><span className="grow"><b>{line}</b><small>{st}　{dir}</small></span><span className={'tag '+(l>2?'amber':'mint')}>{s}</span><TimeInfo data={{time:t}} now={now} ttl={30}/></div>)}</div>
     {!list.length&&<Empty>一致する乗客投稿はありません。</Empty>}</>}
    {n===2&&<>

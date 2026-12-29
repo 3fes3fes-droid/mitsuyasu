@@ -40,7 +40,7 @@ export function useSources(tick,refresh,place,tab){
  const [base,baseSet]=useState(null),[data,set]=useState({}),[failed,fail]=useState(false),[daily,ev]=useState({}),[live,liveSet]=useState({})
  useEffect(()=>{
   let off=false
-  Promise.all(['cams','ev','st','status'].map(k=>getJSON('./data/'+k+'.json'))).then(([cam,events,stations,status])=>{
+  Promise.all(['cams','ev','st','status'].map(k=>getJSON('./data/'+k+'.json?v=2'))).then(([cam,events,stations,status])=>{
    if(off)return
    baseSet({...cam,events,stations})
    const init={}
@@ -74,7 +74,7 @@ export function useSources(tick,refresh,place,tab){
     accept(kind+id,result)
    }catch{}
   }
-  go('sky','',900);go('weather','',240);go('people','',270);go('traincrowd','',240)
+  go('sky','',900);go('weather','',240);go('people','',270)
   const timers=[]
   for(const [n,a] of aList.entries())timers.push(setTimeout(()=>go('rail',a,115),n*430))
   for(const [n,id] of Object.keys(parks).entries())timers.push(setTimeout(()=>go('wait',id,295),950+n*530))

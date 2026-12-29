@@ -25,7 +25,15 @@ export default function Screen(){
  const [mode,setMode]=useOptions('media2',1),[favs,setFavs]=useOptions('favs',[]),[station,viewed]=useState(13),[reset,init]=useState(0)
  const tk=Math.floor(now/120000)
  const {base,data,failed,daily,live}=useSources(tk,refresh,place,tab)
- const counts=useMemo(()=>{const d=new Map();if(base)for(const [p] of [...base.videos.filter(c=>!base.unlisted?.includes(c[2])),...base.pictures])d.set(p,1+(d.get(p)||0));return d},[base])
+ const counts=useMemo(()=>{
+  const d=new Map(),seen=new Set(base?.unlisted||[])
+  if(base)for(const [p,,id] of [...base.videos,...base.pictures,...Object.values(live).flat()]){
+   if(seen.has(id))continue
+   seen.add(id)
+   d.set(p,1+(d.get(p)||0))
+  }
+  return d
+ },[base,live])
  const rows=useMemo(()=>railRows(data,place),[data,place])
  const minute=Math.floor(now/60000)
  const events=useMemo(()=>{
@@ -89,7 +97,7 @@ export default function Screen(){
  {pop>0&&<div className="modal" onClick={()=>open(0)}><section className="dialog" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
  <div className="viewerhead"><strong className="grow">{pop===3?['','世界の国・地域','お気に入りの国・地域','街・人の国・地域','動物の国・地域'][worldMode]:pop===1?'都道府県別のカメラ':world?'世界のライブカメラ':'情報源と更新状況'}</strong><Btn title="閉じる" onClick={()=>open(0)}><X/></Btn></div>
  {pop===3?<WorldPicker mode={worldMode} favs={worldFavs} area={area} choose={a=>{setArea(a);open(0)}}/>:world?<WorldInfo/>:pop===1?<Picker set={p=>{pref(p);open(0)}} place={place} cams={counts}/>:<>
- <p className="help">定点写真・鉄道は約2分ごと、気象・混雑は約4〜6分ごとに確認。<br/>保存 ＝ 前回の取得分　最終 ＝ 更新が遅れている情報</p>
+ <p className="help">定点写真・鉄道は約2分ごと、気象・店舗・施設は約4〜6分ごとに確認。車内混雑は保存分。<br/>保存 ＝ 前回の取得分　最終 ＝ 更新が遅れている情報</p>
  <div className="statusGrid">{[['空模様','sky'],['気象','weather'],['店舗','people'],['車内','traincrowd'],...Object.entries(parks).map(([key,[name]])=>[name,'wait'+key]),...aList.map(a=>[zones[a]+'鉄道','rail'+a])].map(([n,k])=><div key={k}><span>{n}</span><span className={old(data[k]?.time,now,35)?'warn':''}>{data[k]?.backup?'保存 ':''}{stamp(data[k]?.time,now)}</span></div>)}</div>
  {srcs.map(([l,h,n])=><Outside cls="line" href={h} key={l}><b className="grow">{l}</b><small>{n}</small><ExternalLink size={15}/></Outside>)}
  </>}
