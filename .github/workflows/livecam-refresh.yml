@@ -1,0 +1,44 @@
+name: Livecam public feeds
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: livecam-public-feeds
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Read only the updater and the previous public snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src/lib
+          for p in update.mjs lib/feed.mjs; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/livecam/src/$p?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "src/$p"
+          done
+          git init -q -b livecam-data data
+          git -C data remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          if git -C data ls-remote --exit-code origin refs/heads/livecam-data; then
+            git -C data fetch --depth=1 origin refs/heads/livecam-data
+            git -C data checkout -q -B livecam-data FETCH_HEAD
+          fi
+      - name: Collect public observations
+        run: node src/update.mjs data
+      - name: Publish data to its own branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- status.json extra.json
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Refresh livecam observations'
+          git push origin HEAD:refs/heads/livecam-data
