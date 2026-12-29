@@ -1,0 +1,7 @@
+{
+ "private":true,
+ "type":"module",
+ "scripts":{"build":"esbuild src/index.jsx --bundle --minify --charset=utf8 --target=es2022 --jsx=automatic --outfile=bundle.js --legal-comments=none"},
+ "dependencies":{"react":"19.2.6","react-dom":"19.2.6","lucide-react":"1.41.0"},
+ "devDependencies":{"esbuild":"0.28.0"}
+}

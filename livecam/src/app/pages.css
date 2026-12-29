@@ -1,0 +1,20 @@
+/* GitHub Pages image catalog. Keep the player layouts independently selectable. */
+main:has(.wall.catalog){max-width:none;padding-inline:0}
+main:has(.wall.catalog) :is(header.top,.toolbar,.gridTools,.overview){padding-inline:clamp(10px,2.6vw,50px)}
+.wall.catalog .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.wall.catalog .tiles :is(.cam,.visual){border-radius:0;border:none;box-shadow:none;min-width:0}
+.wall.catalog .tiles .visual{aspect-ratio:16/9}
+.wall.catalog .tiles .caption{padding:5px 8px 9px;min-height:52px}
+.wall.catalog .tiles .camName{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wall.catalog .tiles .caption .identity{min-width:0}
+@media(min-width:1600px){.wall.catalog .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){
+ .wall.catalog .tiles .ytLink{font-size:0;gap:0;padding:5px}
+ .wall.catalog .tiles .ytLink>svg{display:none}
+ .wall.catalog .tiles .caption{flex-wrap:wrap;gap:0;padding:3px 4px}
+ .wall.catalog .tiles .identity{flex-basis:100%;max-width:100%}
+ .wall.catalog .tiles .camName{font-size:.85rem;white-space:nowrap;max-width:100%}
+ .wall.catalog .tiles .subline{font-size:.75rem;overflow:hidden;max-width:100%}
+ .wall.catalog .tiles .icon{width:31px;min-height:32px}
+ .wall.catalog .tiles .stamp{font-size:.75rem;top:2px;left:2px;max-width:100%}
+}

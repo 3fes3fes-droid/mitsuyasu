@@ -41,8 +41,8 @@ export function pulse(d){
   const i=crowdAreas.findIndex(n=>e.名前.includes(n)||String(e.地域).includes(n))
   rows.push([cPref[i]||0,e.名前,e.人数,e.段階,e.混雑目盛り,jpDate(e.最終更新),e.open_state,e.営業時間])
  }
- check(rows.length)
- return {time:jpDate(d.時刻),rows}
+ check(d.places.length && Number.isFinite(jpDate(d.時刻)))
+ return {time:jpDate(d.時刻),rows,total:d.places.length}
 }
 export function nav(ht,t=Date.now()){
  const rows=[]

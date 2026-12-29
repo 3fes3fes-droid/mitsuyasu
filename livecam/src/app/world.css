@@ -1,0 +1,77 @@
+/* World camera controls use the same grid and fullscreen root as Japan. */
+.top nav{gap:clamp(10px,1.45vw,30px)}
+.top nav button{flex-shrink:0}
+.top nav button:nth-child(2){margin-right:clamp(8px,1.2vw,22px)}
+.top nav button:nth-child(2)::before{content:"";position:absolute;right:calc(-1 * clamp(9px,1.3vw,24px));width:1px;height:18px;background:var(--edge2)}
+.world .worldArea{max-width:205px}
+.worldArea span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.world .toolbar .modes{flex-shrink:0}
+.world .toolbar .modes button{padding-inline:12px;gap:6px}
+.world .localTime{font-family:var(--mono);font-size:.95em;margin-inline-start:10px;letter-spacing:.02em;white-space:nowrap}
+.world .track span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.world .directory .channel .track{flex:1}
+.world .watchroom .subline>span:first-child{white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+.world .caption .localTime{color:#d0dfec}
+.worldPicker .arearow{align-items:flex-start;padding:10px 0;gap:12px}
+.worldPicker .continent{min-width:145px}
+.worldPicker .continent button,.worldPicker .everywhere{font-weight:700;text-align:left}
+.worldPicker .continent button:not(.chosen){color:#d7e5ef;background:#1d2c40}
+.worldPicker .nations{display:flex;gap:4px;flex-wrap:wrap}
+.worldPicker button{padding:8px 10px;font-size:1rem;min-height:40px}
+.worldPicker button small{font:normal .875rem var(--mono);color:#bacde3}
+.worldPicker button.chosen{background:var(--accent);color:var(--ink)}
+.worldPicker button.chosen small{color:inherit}
+.worldPicker .everywhere{margin-bottom:8px}
+.worldPicker .arearow:last-child{border-bottom:0}
+.worldSummary{margin:16px 0;display:flex;align-items:center;gap:10px;color:var(--accent)}
+@media(min-width:941px) and (max-width:1280px){
+ .top .clock>span{display:none}
+ .top{gap:16px}
+ .top nav{gap:11px}
+ .top nav button{gap:5px}
+ .top nav button:nth-child(2)::before{right:-12px}
+ .world .toolbar .modes button{padding-inline:9px}
+ .world .layouts button{padding-inline:8px}
+ .world .worldArea{max-width:150px;min-width:103px}
+}
+@media(min-width:941px) and (max-width:1090px){
+ .top nav button{padding-inline:3px}
+ .top nav button:nth-child(n+3) svg{display:none}
+ .top .logo{font-size:1.17rem}
+ .world .toolbar .modes button svg{display:none}
+ .world .toolbar .layouts button svg{display:none}
+}
+@media(max-width:940px){
+ .top nav{gap:6px}
+ .top nav button:nth-child(2){margin:0}
+ .top nav button:nth-child(2)::before{display:none}
+ .world .toolbar .modes button{padding-inline:9px}
+ .world .worldArea{max-width:145px}
+}
+@media(max-width:800px){
+ .world .toolbar{grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+ .world .toolbar .modes{width:100%;min-width:0}
+ .world .toolbar .modes button{padding-inline:6px;min-width:0}
+ .worldPicker .arearow{display:block}
+ .worldPicker .continent{margin-bottom:5px}
+ .worldPicker .nations{gap:1px}
+ .worldPicker .nations button{padding:8px}
+}
+@media(max-width:640px){
+ .top nav button{gap:2px;padding-inline:3px}
+ .top nav{gap:2px}
+ .top nav button svg{display:none}
+ .world .worldArea{max-width:28vw;min-width:0}
+ .world .toolbar .modes button{font-size:.875rem;padding-inline:4px;gap:3px;flex:auto}
+ .world .toolbar .modes button svg{display:none}
+ .world .toolbar .modes button:last-child span{display:none}
+ .world .toolbar .modes button:last-child svg{display:inline-block}
+ .world .big .caption .subline>span:first-child{font-size:.8125rem}
+ .world .localTime{margin-inline-start:6px}
+}
+@media(max-width:375px){
+ .top nav button{font-size:.875rem;padding-inline:2px}
+ .world .toolbar{gap:4px}
+ .world .toolbar .modes button{font-size:.835rem;padding-inline:3px}
+ .world .toolbar .worldArea{padding-inline:6px;gap:3px}
+}

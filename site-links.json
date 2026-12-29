@@ -44,6 +44,15 @@
       "state": "active",
       "http_2026_10_17": 200,
       "site_menu_link_verified": false
+    },
+    {
+      "id": "livecam",
+      "label": "ライブカメラ",
+      "public_url": "https://3fes3fes-droid.github.io/mitsuyasu/livecam/",
+      "repo": "3fes3fes-droid/mitsuyasu",
+      "source_path": "livecam/index.html",
+      "state": "active",
+      "site_menu_link_verified": false
     }
   ]
 }
