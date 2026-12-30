@@ -77,7 +77,35 @@ body:not(.news-slide) #grid > .card{border:0!important;border-radius:0!important
   document.addEventListener("DOMContentLoaded", () => fit(true), {once:true});
   window.addEventListener("resize", () => fit());
   window.addEventListener("pageshow", event => fit(!event.persisted));
-})();</script><body><header><b>ニュース</b><small>12/30 13:05 更新　9,322件</small></header><div id="grid">
+})();</script><style>
+#news-reader-controls{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:800;width:auto;height:auto;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border:0;box-shadow:none;font-family:Meiryo,'メイリオ',sans-serif;}
+#news-reader-controls .nr-play{width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(20,24,34,.92);color:#fff;font:700 20px/1 Meiryo,'メイリオ',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;}
+#news-reader-controls .nr-play:active{transform:scale(.94);background:rgba(40,46,62,.96);}
+#news-reader-controls .nr-play:disabled{opacity:.35;cursor:default;}
+body:not(.news-slide) #main{padding-bottom:52px;}
+body.news-slide{height:100vh;height:100dvh;min-height:0;overflow:hidden;}
+body.news-slide #hdr{display:none!important;}
+body.news-slide #main{height:100vh;height:100dvh;min-height:0;min-width:0;overflow:hidden;padding:0!important;}
+body.news-slide #grid{height:100%;min-height:0;box-sizing:border-box;display:block;padding:3px 3px calc(51px + env(safe-area-inset-bottom));overflow:hidden;}
+body.news-slide #grid>.card-link{display:none;height:100%;min-height:0;}
+body.news-slide #grid>.card-link.nr-current{display:block;}
+body.news-slide .card-link>.card{height:100%;min-height:0;display:flex;flex-direction:column;align-items:stretch;border-radius:10px;overflow:hidden;}
+body.news-slide .card-thumb{flex:1 1 0;min-height:0;aspect-ratio:auto;max-height:none;background:#080b11;overflow:hidden;}
+body.news-slide .card-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;}
+body.news-slide .card-thumb[hidden]{display:none;}
+body.news-slide .card-body{flex:0 0 auto;min-height:0;padding:13px 14px 14px;gap:8px;}
+body.news-slide .card-meta{gap:7px;}
+body.news-slide .source-badge,body.news-slide .time-label{font-size:12px;}
+body.news-slide .badge-favicon{width:14px;height:14px;}
+body.news-slide .card-title,body.news-slide .card.card-list .card-title{font-size:clamp(20px,5.35vw,27px);font-weight:700;line-height:1.42;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:unset;white-space:normal;overflow:hidden;overflow-wrap:anywhere;}
+body.news-slide .card.card-list .card-list-accent{width:100%;height:4px;flex:0 0 4px;}
+body.news-slide .card.card-list .card-body,body.news-slide .card.reader-no-photo .card-body{margin:auto 0;padding:18px 16px;}
+body.news-slide #as-touch-zone{display:none!important;}
+body.news-subpage-open #news-reader-controls{display:none!important;}
+@media(min-width:768px){#news-reader-controls{display:none!important;}body:not(.news-slide) #main{padding-bottom:0;}}
+@media(max-height:500px){body.news-slide #grid{padding:2px 3px calc(47px + env(safe-area-inset-bottom));}body.news-slide .card-body{padding:8px 10px;gap:5px;}body.news-slide .card-title,body.news-slide .card.card-list .card-title{font-size:18px;}#news-reader-controls .nr-play{width:38px;height:38px;min-width:38px;min-height:38px;font-size:18px;}}
+
+body.news-slide header{display:none}</style><body><header><b>ニュース</b><small>12/30 13:05 更新　9,322件</small></header><div id="main"><div id="grid">
 <a class="card-link" href="https://gamebiz.jp/news/437376" target="_blank" rel="noopener noreferrer"><div class="card"><div class="card-thumb"><img loading="lazy" src="https://i3.gamebiz.jp/media/567c2c25-1990-4536-ac2d-dbc3d820c1c8.jpg" alt=""></div><div class="card-body"><div class="card-meta"><span class="source-badge" style="background:#ad6b4a20;color:#ad6b4a;border:1px solid #ad6b4a35"><img loading="lazy" class="badge-favicon" src="https://www.google.com/s2/favicons?domain=gamebiz.jp&sz=32" onerror="this.remove()"><span>gamebiz</span></span><span class="time-label">12/30 13:05</span></div><div class="card-title">韓国のゲームチームMEGA MACARON、放置系の軍隊育成ゲーム『見習い騎士をもっと送れ!』新トレーラーを公開</div></div></div></a>
 <a class="card-link" href="https://news.mynavi.jp/article/20261230-5626795/" target="_blank" rel="noopener noreferrer"><div class="card"><div class="card-thumb"><img loading="lazy" src="https://news.mynavi.jp/article/20261230-5626795/index_images/index.jpg" alt=""></div><div class="card-body"><div class="card-meta"><span class="source-badge" style="background:#007bbb20;color:#007bbb;border:1px solid #007bbb35"><img loading="lazy" class="badge-favicon" src="https://www.google.com/s2/favicons?domain=news.mynavi.jp&sz=32" onerror="this.remove()"><span>マイナビニュース</span></span><span class="time-label">12/30 13:02</span></div><div class="card-title">「HWMonitor 1.69」公開。GeForce RTX 50シリーズのTensorコア使用率やVRMの電力変換効率を取得できるように</div></div></div></a>
 <a class="card-link" href="https://x.com/oricon/status/2138123195362513118" target="_blank" rel="noopener noreferrer"><div class="card"><div class="card-thumb"><img loading="lazy" src="https://pbs.twimg.com/card_img/2138123199628148736/q8ffz6dK?format=jpg&amp;name=800x419" alt=""></div><div class="card-body"><div class="card-meta"><span class="source-badge" style="background:#98989820;color:#989898;border:1px solid #98989835"><img loading="lazy" class="badge-favicon" src="https://www.google.com/s2/favicons?domain=x.com&sz=32" onerror="this.remove()"><span>X投稿</span></span><span class="time-label">12/30 13:01</span></div><div class="card-title">@oricon｜87連勝中・GACKT、「一番難しいですよ」正月番組『格付け』チェック項目（写真 全15枚） https://www.oricon.co.jp/news/2503213/full/?utm_source=Twitter&amp;utm_medium=social&amp;ref_cd=tw_p…</div></div></div></a>
@@ -9410,4 +9438,220 @@ body:not(.news-slide) #grid > .card{border:0!important;border-radius:0!important
 <a class="card-link" href="https://www.newsweekjapan.jp/articles/-/344473" target="_blank" rel="noopener noreferrer"><div class="card"><div class="card-thumb"><img loading="lazy" src="https://newsweekjapan.ismcdn.jp/mwimgs/0/1/252m/img_01d69ed6d3f6ada4dd7d77ed4c78e3e113442397.jpg" alt=""></div><div class="card-body"><div class="card-meta"><span class="source-badge" style="background:#e5393520;color:#e53935;border:1px solid #e5393535"><img loading="lazy" class="badge-favicon" src="https://www.google.com/s2/favicons?domain=www.newsweekjapan.jp&sz=32" onerror="this.remove()"><span>Newsweek日本版</span></span><span class="time-label">日時不明</span></div><div class="card-title">少子化と教員負担に揺れる「部活」の未来像...リーフラスが全国で担う地域展開の受け皿</div></div></div></a>
 <a class="card-link" href="https://www.newsweekjapan.jp/articles/-/344441" target="_blank" rel="noopener noreferrer"><div class="card"><div class="card-thumb"><img loading="lazy" src="https://newsweekjapan.ismcdn.jp/mwimgs/c/d/252m/img_cdd2d15da62c4f2a8f73cb3caba9c383146147.jpg" alt=""></div><div class="card-body"><div class="card-meta"><span class="source-badge" style="background:#e5393520;color:#e53935;border:1px solid #e5393535"><img loading="lazy" class="badge-favicon" src="https://www.google.com/s2/favicons?domain=www.newsweekjapan.jp&sz=32" onerror="this.remove()"><span>Newsweek日本版</span></span><span class="time-label">日時不明</span></div><div class="card-title">日本の米作りの「知られざる課題」…共同利用施設の7割が老朽化危機、待ったなしの構造改革</div></div></div></a>
 <a class="card-link" href="https://www.newsweekjapan.jp/articles/-/343750" target="_blank" rel="noopener noreferrer"><div class="card"><div class="card-thumb"><img loading="lazy" src="https://newsweekjapan.ismcdn.jp/mwimgs/a/4/252m/img_a47c18c4f74201f0ab64b1c3969ce9c419286420.jpg" alt=""></div><div class="card-body"><div class="card-meta"><span class="source-badge" style="background:#e5393520;color:#e53935;border:1px solid #e5393535"><img loading="lazy" class="badge-favicon" src="https://www.google.com/s2/favicons?domain=www.newsweekjapan.jp&sz=32" onerror="this.remove()"><span>Newsweek日本版</span></span><span class="time-label">日時不明</span></div><div class="card-title">加熱式たばこがわずか10年で市場の半分に...BATジャパンが提起する、公衆衛生と「2兆円の税収」を両立する税制とは</div></div></div></a>
-</div></body></html>
+</div></div><div id="as-touch-zone" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:60px;height:100px;z-index:9999;background:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;"></div><script id="m-reader">var _a=false,_r=null,_asSpeed=1,_asCarry=0;
+function _step(){if(!_a)return;_asCarry+=_asSpeed;const delta=Math.floor(_asCarry);if(delta){window.scrollBy(0,delta);_asCarry-=delta;}if(window.innerHeight+window.scrollY>=document.body.scrollHeight-8){_stop();return;}_r=requestAnimationFrame(_step);}
+function _stop(){_a=false;if(_r){cancelAnimationFrame(_r);_r=null;}}
+function toggleAS(){if(_a){_stop();}else{_a=true;_r=requestAnimationFrame(_step);}}
+var _asSpeeds=[0.15,0.3,0.5,1.0,2.0,4.0,6.0];
+function _asAdjust(dir){var best=0;for(var i=1;i<_asSpeeds.length;i++){if(Math.abs(_asSpeeds[i]-_asSpeed)<Math.abs(_asSpeeds[best]-_asSpeed))best=i;}best=Math.max(0,Math.min(_asSpeeds.length-1,best+dir));_asSpeed=_asSpeeds[best];}
+window.addEventListener("keydown",function(e){if(document.body.classList.contains("news-slide"))return;var ae=document.activeElement;if(ae){var tag=(ae.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea"||tag==="select"||ae.isContentEditable)return;}if(e.code==="Space"){e.preventDefault();if(e.repeat)return;toggleAS();return;}if(e.key==="ArrowUp"){e.preventDefault();_asAdjust(1);return;}if(e.key==="ArrowDown"){e.preventDefault();_asAdjust(-1);return;}});
+(function(){var z=document.getElementById("as-touch-zone"),tm=null,sx=0,sy=0,pid=null;if(!z)return;function clearHold(){if(tm){clearTimeout(tm);tm=null;}pid=null;}z.addEventListener("pointerdown",function(e){if(e.pointerType!=="touch")return;clearHold();pid=e.pointerId;sx=e.clientX;sy=e.clientY;try{z.setPointerCapture(pid);}catch(_){}tm=setTimeout(function(){tm=null;toggleAS();if(navigator.vibrate)navigator.vibrate(25);},1000);});z.addEventListener("pointermove",function(e){if(e.pointerId!==pid||!tm)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)>12)clearHold();});z.addEventListener("pointerup",function(e){if(e.pointerId!==pid)return;clearHold();});z.addEventListener("pointercancel",clearHold);z.addEventListener("contextmenu",function(e){e.preventDefault();});})();
+window.addEventListener("wheel",function(){if(_a)_stop();},{passive:true});
+window.addEventListener("touchmove",function(){if(_a)_stop();},{passive:true});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&_a)_stop();});
+(function mobileNewsReaderRuntime() {
+  'use strict';
+  const grid = document.getElementById('grid');
+  if (!grid || document.getElementById('news-reader-controls')) return;
+  const cards = [...grid.querySelectorAll(':scope > .card-link')];
+  const INTERVAL = 5000;
+  let index = 0, mode = 'grid', timer = null, layoutFrame = null, leaving = false;
+
+  /* 旧版で保存した「最初からスライド」設定は使わない。常に一覧から開始する。 */
+  try { localStorage.removeItem('news-reader-mode-v1'); } catch (_) {}
+
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+  function clearTimer() {
+    if (timer !== null) { clearTimeout(timer); timer = null; }
+  }
+  function isSubpageOpen() {
+    return !!document.getElementById('sub-overlay')?.classList.contains('open');
+  }
+  function nearestCardIndex() {
+    if (!cards.length) return 0;
+    const center = window.innerHeight / 2;
+    let best = 0, bestDist = Infinity;
+    cards.forEach((card, i) => {
+      const r = card.getBoundingClientRect();
+      /* 画面外のカードは候補から外し、表示中の記事を優先する。 */
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const d = Math.abs(((r.top + r.bottom) / 2) - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    if (bestDist !== Infinity) return best;
+    /* 念のため表示中が取れない場合も、スクロール位置に最も近いカードを選ぶ。 */
+    cards.forEach((card, i) => {
+      const r = card.getBoundingClientRect();
+      const d = Math.abs(r.top - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  }
+
+  const bar = element('nav', 'nr-bar');
+  bar.id = 'news-reader-controls';
+  bar.setAttribute('aria-label', 'ニュースの自動切り替え');
+  const play = element('button', 'nr-play', '▶');
+  play.type = 'button';
+  play.setAttribute('aria-label', 'ここからスライドショーを開始');
+  play.title = 'ここからスライドショーを開始';
+  play.disabled = cards.length < 2;
+  play.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (mode === 'slide') stopSlide(true);
+    else startSlide();
+  });
+  bar.appendChild(play);
+  document.body.appendChild(bar);
+
+  function syncControl() {
+    const running = mode === 'slide';
+    play.textContent = running ? '⏸' : '▶';
+    play.setAttribute('aria-label', running ? 'スライドショーを停止' : 'ここからスライドショーを開始');
+    play.title = play.getAttribute('aria-label');
+    play.setAttribute('aria-pressed', String(running));
+    document.body.classList.toggle('news-subpage-open', isSubpageOpen());
+  }
+
+  function schedule() {
+    clearTimer();
+    if (mode !== 'slide' || document.hidden || isSubpageOpen() || cards.length < 2) return;
+    timer = setTimeout(() => {
+      timer = null;
+      index = (index + 1) % cards.length;
+      showSlide();
+    }, INTERVAL);
+  }
+
+  function requestFit() {
+    if (layoutFrame !== null) cancelAnimationFrame(layoutFrame);
+    layoutFrame = requestAnimationFrame(fitCurrent);
+  }
+
+  function fitCurrent() {
+    layoutFrame = null;
+    if (mode !== 'slide' || !cards[index] || isSubpageOpen()) return;
+    const card = cards[index].querySelector('.card');
+    const title = card?.querySelector('.card-title');
+    if (!card || !title) return;
+    title.style.removeProperty('-webkit-line-clamp');
+    title.style.removeProperty('max-height');
+    const body = card.querySelector('.card-body');
+    if (!body) return;
+    const cs = getComputedStyle(body);
+    const px = v => parseFloat(v) || 0;
+    const line = px(getComputedStyle(title).lineHeight) || 32;
+    const bodyPadding = px(cs.paddingTop) + px(cs.paddingBottom);
+    const siblings = [...body.children].filter(el => el !== title && !el.hidden);
+    const otherHeight = siblings.reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
+    const gaps = siblings.length * px(cs.rowGap || cs.gap);
+    const available = Math.max(line, body.clientHeight - bodyPadding - otherHeight - gaps);
+    const lines = Math.max(1, Math.floor(available / line));
+    title.style.setProperty('-webkit-line-clamp', String(lines));
+    title.style.maxHeight = `${lines * line}px`;
+  }
+
+  function showSlide() {
+    cards.forEach((a, i) => {
+      const active = i === index;
+      a.classList.toggle('nr-current', active);
+      if (!active) a.setAttribute('aria-hidden', 'true'); else a.removeAttribute('aria-hidden');
+      a.tabIndex = active ? 0 : -1;
+    });
+    const activeImage = cards[index]?.querySelector('.card-thumb img');
+    if (activeImage) activeImage.loading = 'eager';
+    const nextImage = cards.length > 1 ? cards[(index + 1) % cards.length]?.querySelector('.card-thumb img') : null;
+    if (nextImage) nextImage.loading = 'eager';
+    syncControl();
+    requestFit();
+    schedule();
+  }
+
+  function startSlide() {
+    if (cards.length < 2 || mode === 'slide') return;
+    index = nearestCardIndex();
+    mode = 'slide';
+    leaving = false;
+    if (typeof _stop === 'function') _stop();
+    document.body.classList.add('news-slide');
+    showSlide();
+  }
+
+  function stopSlide(centerCurrent) {
+    if (mode !== 'slide' || leaving) return;
+    leaving = true;
+    clearTimer();
+    mode = 'grid';
+    document.body.classList.remove('news-slide');
+    for (const a of cards) {
+      a.classList.remove('nr-current');
+      a.removeAttribute('aria-hidden');
+      a.tabIndex = 0;
+      const t = a.querySelector('.card-title');
+      t?.style.removeProperty('-webkit-line-clamp');
+      t?.style.removeProperty('max-height');
+    }
+    syncControl();
+    requestAnimationFrame(() => {
+      if (centerCurrent && cards[index]) cards[index].scrollIntoView({block:'center', behavior:'auto'});
+      leaving = false;
+    });
+  }
+
+  /* 再生ボタン以外を触ったら、その時点でスライドショーを止める。 */
+  document.addEventListener('pointerdown', e => {
+    if (mode !== 'slide' || e.target.closest('#news-reader-controls')) return;
+    clearTimer();
+  }, {passive:true});
+  grid.addEventListener('click', e => {
+    if (mode !== 'slide') return;
+    /* 元記事のクリックを先に成立させ、その直後に一覧へ戻す。 */
+    setTimeout(() => stopSlide(true), 0);
+  });
+  window.addEventListener('wheel', () => { if (mode === 'slide') stopSlide(true); }, {passive:true});
+  window.addEventListener('touchmove', () => { if (mode === 'slide') stopSlide(true); }, {passive:true});
+  document.addEventListener('focusin', e => {
+    if (mode === 'slide' && e.target.closest('input, textarea, select, [contenteditable=true]')) stopSlide(true);
+  });
+  window.addEventListener('keydown', e => {
+    if (mode !== 'slide' || isSubpageOpen()) return;
+    const target = e.target;
+    if (target && target.closest('input, textarea, select, button, [contenteditable=true]')) return;
+    if (e.code === 'Space' || ['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageDown','PageUp','Home','End','Escape'].includes(e.key)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      stopSlide(true);
+    }
+  }, true);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && mode === 'slide') stopSlide(false);
+  });
+  grid.addEventListener('error', e => {
+    if (!(e.target instanceof HTMLImageElement) || !e.target.closest('.card-thumb')) return;
+    const thumb = e.target.closest('.card-thumb');
+    thumb.hidden = true;
+    thumb.closest('.card')?.classList.add('reader-no-photo');
+    requestFit();
+  }, true);
+  grid.addEventListener('load', requestFit, true);
+  window.addEventListener('resize', requestFit);
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(requestFit);
+    observer.observe(grid);
+  }
+  const overlay = document.getElementById('sub-overlay');
+  if (overlay) new MutationObserver(() => {
+    if (isSubpageOpen() && mode === 'slide') stopSlide(false);
+    syncControl();
+  }).observe(overlay, {attributes:true,attributeFilter:['class']});
+
+  document.body.classList.remove('news-slide');
+  syncControl();
+})();
+</script></body></html>
